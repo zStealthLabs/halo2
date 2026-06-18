@@ -11,13 +11,13 @@
 
 [package]
 edition = "2021"
-rust-version = "1.59"
+rust-version = "1.60"
 name = "halo2_proofs"
-version = "0.3.1"
+version = "0.3.2"
 authors = [
     "Sean Bowe <sean@electriccoin.co>",
     "Ying Tong Lai <yingtong@electriccoin.co>",
-    "Daira Hopwood <daira@electriccoin.co>",
+    "Daira Emma Hopwood <daira@jacaranda.org>",
     "Jack Grigg <jack@electriccoin.co>",
 ]
 build = false
@@ -70,6 +70,8 @@ sanity-checks = []
 test-dev-graph = [
     "dev-graph",
     "plotters/bitmap_backend",
+    "plotters/bitmap_encoder",
+    "plotters/ttf",
 ]
 
 [lib]
@@ -116,6 +118,11 @@ harness = false
 [[bench]]
 name = "hashtocurve"
 path = "benches/hashtocurve.rs"
+harness = false
+
+[[bench]]
+name = "msm"
+path = "benches/msm.rs"
 harness = false
 
 [[bench]]
@@ -173,8 +180,14 @@ version = "1.5"
 [dev-dependencies.criterion]
 version = "0.3"
 
+[dev-dependencies.dashmap]
+version = ">=5, <5.5.0"
+
 [dev-dependencies.gumdrop]
 version = "0.8"
+
+[dev-dependencies.image]
+version = ">=0.24, <0.24.5"
 
 [dev-dependencies.proptest]
 version = "1"
@@ -183,6 +196,9 @@ version = "1"
 version = "0.6"
 features = ["getrandom"]
 default-features = false
+
+[dev-dependencies.tempfile]
+version = ">=3, <3.7.0"
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dev-dependencies.getrandom]
 version = "0.2"
